@@ -1292,7 +1292,7 @@ function renderMy(){
       el("div",{}, el("b",{text: r.evergreen ? r.daysOpen : `Day ${r.daysOpen}`}), el("span",{text: r.evergreen ? "days open, always hiring" : (r.daysLeft<0 ? `${-r.daysLeft} days past target` : `of ${r.daysOpen+r.daysLeft} · ${r.daysLeft} left`)})),
       el("div",{}, el("b",{text:cs.length}), el("span",{text:"in process"})),
       el("div",{}, el("b",{text:cs.filter(c=>c.stage>=FINAL_FROM).length}), el("span",{text:"in final stages"})),
-      el("div",{}, el("b",{text:"~"+fmt(r.projMid)}), el("span",{text: r.evergreen ? "projected next hire" : (late ? "projected fill, after target" : "projected fill, by target")}))));
+      el("div",{}, el("b",{text:fmt(r.projLo)}), el("span",{text:`earliest fill, best case · most likely ~${fmt(r.projMid)}`}))));
     const ol = el("ol",{class:"loop","aria-label":`${r.role} interview loop`});
     r.steps.forEach(([nm,std])=>{
       const here = cs.filter(c=>c.step===nm).sort((a,b)=>b.days-a.days);

@@ -1,0 +1,14 @@
+role,ats_step,position,standard_stage
+Backend Engineer,Application review,1,Pre-screen
+Backend Engineer,Recruiter call,2,Recruiter screen
+Backend Engineer,Engineering manager interview,3,Hiring manager interview
+Backend Engineer,Take-home exercise,4,Exercise or 3rd round
+Backend Engineer,System design,5,Exercise or 3rd round
+Backend Engineer,CTO conversation,6,Executive screen
+Backend Engineer,Offer,7,Offer
+Customer Success Manager,Pre-screen,1,Pre-screen
+Customer Success Manager,Phone screen,2,Recruiter screen
+Customer Success Manager,Round 2: Team lead,3,Hiring manager interview
+Customer Success Manager,Customer role-play,4,Exercise or 3rd round
+Customer Success Manager,Values interview,5,Exercise or 3rd round
+Customer Success Manager,Offer,6,Offer

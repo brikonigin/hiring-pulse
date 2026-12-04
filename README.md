@@ -4,7 +4,11 @@
 
 > The ATS shows how we've been hiring. The Pulse shows what to do next.
 
-**[Try the interactive demo](https://brikonigin.github.io/hiring-pulse/)** (runs on invented data, no setup needed). Source: [`index.html`](index.html).
+> **Versions.** Both stay live.
+> - **[2.0 demo](https://brikonigin.github.io/hiring-pulse/v2/)** ([what changed and who it's for](v2/README.md)) opens on each hiring manager's own to-dos and keeps every role's own interview steps.
+> - **[1.0 demo](https://brikonigin.github.io/hiring-pulse/)** is the original team-wide dashboard described on this page.
+
+**[Try the 1.0 interactive demo](https://brikonigin.github.io/hiring-pulse/)** (runs on invented data, no setup needed). Source: [`index.html`](index.html).
 
 Hiring Pulse was built while I ran recruiting at a startup. It sits on top of the company's applicant tracking system (ATS), turns its data into a small set of weekly actions, and puts those actions in front of hiring managers, leadership and the recruiter in plain language. All company names, people, roles, data and identifiers have been removed from this version; every example below uses invented data.
 

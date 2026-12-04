@@ -307,6 +307,74 @@ footer{ border-top:1px solid var(--line); padding:20px 0 40px; color:var(--ink-3
 .more-btn{ margin-top:6px; }
 .callout{ grid-column:span 12; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; background:var(--blue-wash); border:1px solid var(--blue-soft); border-radius:var(--radius-lg); padding:12px 16px; font-size:14px; }
 .callout[hidden],.groups[hidden]{ display:none; }
+/* 2.1: several roles at once, then zoom in */
+.role-switch{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.role-switch[hidden]{ display:none; }
+.rs-btn{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px 6px 10px; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink-2); }
+.rs-btn:hover{ border-color:var(--ink-3); color:var(--ink); }
+.rs-btn[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.rs-dot{ width:10px; height:10px; border-radius:50%; flex:none; }
+.rs-n{ font-size:12px; font-weight:700; border-radius:999px; padding:0 7px; background:var(--red-wash); color:var(--red); }
+.rs-btn[aria-pressed="true"] .rs-n{ background:var(--paper); }
+.board{ display:grid; gap:0; }
+.brow{ all:unset; box-sizing:border-box; display:grid; grid-template-columns:minmax(170px,1.3fr) 112px minmax(150px,1fr) minmax(150px,1.1fr) minmax(170px,1fr) 22px; gap:16px; align-items:center; padding:14px 10px; border-top:1px solid var(--line); cursor:pointer; border-radius:10px; }
+.brow:first-of-type{ border-top:0; }
+.brow:hover{ background:var(--sunk); }
+.brow:focus-visible{ outline:3px solid var(--focus); outline-offset:-2px; }
+.bhead{ display:grid; grid-template-columns:minmax(170px,1.3fr) 112px minmax(150px,1fr) minmax(150px,1.1fr) minmax(170px,1fr) 22px; gap:16px; padding:0 10px 6px; font-size:12px; color:var(--ink-3); font-weight:600; border-bottom:1px solid var(--line); }
+.bname{ display:flex; gap:10px; align-items:flex-start; min-width:0; }
+.bname .rs-dot{ margin-top:5px; }
+.bname b{ display:block; font-size:15px; }
+.bname small{ display:block; font-size:12px; color:var(--ink-3); }
+.btime .meter{ margin:0 0 4px; }
+.btime small, .bloop small{ font-size:12px; color:var(--ink-3); display:block; }
+.spark{ display:flex; align-items:flex-end; gap:3px; height:34px; }
+.spark span{ flex:1; min-width:6px; max-width:22px; background:var(--blue-soft); border-radius:3px 3px 0 0; position:relative; }
+.spark span.has{ background:var(--blue); }
+.spark span.zero{ background:var(--sunk); height:3px !important; }
+.btodo{ display:flex; flex-wrap:wrap; gap:6px; }
+.tchip{ font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.tchip.feedback{ color:var(--red); background:var(--red-wash); }
+.tchip.decide{ color:var(--amber); background:var(--amber-wash); }
+.tchip.schedule{ color:var(--blue); background:var(--blue-wash); }
+.tchip.clear{ color:var(--green); background:var(--green-wash); }
+.bgo{ color:var(--ink-3); font-size:18px; }
+@media (max-width:900px){
+  .bhead{ display:none; }
+  .brow{ grid-template-columns:1fr auto; gap:8px 12px; }
+  .brow .bname{ grid-column:1; } .brow .bstat{ grid-column:2; justify-self:end; }
+  .brow .btime,.brow .bloop,.brow .btodo{ grid-column:1 / -1; }
+  .brow .bgo{ display:none; }
+}
+.pipe-row{ display:grid; grid-template-columns:minmax(120px,170px) 1fr 34px; gap:10px; align-items:center; font-size:13px; margin-bottom:8px; }
+.pipe-row .stack{ height:18px; }
+.pipe-row .stack span{ border-right:1px solid var(--surface); }
+.pipe-row .v{ text-align:right; font-weight:700; }
+.detail-head{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; align-items:flex-start; }
+.detail-head h2{ font-size:20px; display:flex; align-items:center; gap:10px; }
+.detail-facts{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:16px 0; }
+.detail-facts > div{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.detail-facts b{ display:block; font-size:20px; }
+.detail-facts span{ font-size:12px; color:var(--ink-3); }
+@media (max-width:700px){ .detail-facts{ grid-template-columns:repeat(2,1fr); } }
+.loop{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; counter-reset:step; }
+.loop li{ border:1px solid var(--line); border-top:4px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--surface); counter-increment:step; min-width:0; }
+.loop li.has{ border-top-color:var(--blue); }
+.loop li.hot{ border-top-color:var(--red); }
+.loop .step-n{ font-size:11px; color:var(--ink-3); font-weight:700; }
+.loop .step-n::before{ content:"Step " counter(step); }
+.loop .step-n:not(:empty)::before{ content:"Step " counter(step) " · "; }
+.card{ scroll-margin-top:120px; }
+.loop .nm{ display:block; font-weight:700; font-size:14px; line-height:1.3; margin-top:2px; }
+.loop .count{ display:block; font-size:24px; font-weight:800; margin-top:6px; }
+.loop .who{ display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+.loop .who span{ font-size:11px; font-weight:600; border-radius:6px; padding:1px 6px; background:var(--sunk); color:var(--ink-2); }
+.loop .who span.w{ background:var(--red-wash); color:var(--red); }
+.back{ all:unset; cursor:pointer; color:var(--blue); font-weight:600; font-size:14px; }
+.back:focus-visible{ outline:3px solid var(--focus); }
+.todo-role{ display:inline-flex; align-items:center; gap:5px; }
+.todo-role .rs-dot{ width:8px; height:8px; }
+</style>
 </style>
 </head>
 <body>
@@ -373,16 +441,22 @@ footer{ border-top:1px solid var(--line); padding:20px 0 40px; color:var(--ink-3
           <div class="me-pick"><label for="me-sel">I’m</label><select id="me-sel"></select></div>
         </div>
         <p class="me-hint" id="me-hint">Hiring manager? Choose your name once. This browser remembers it, and the page opens on just your hiring from then on.</p>
+        <div class="role-switch" id="me-switch" role="group" aria-label="Choose which of your roles to show"></div>
         <div class="tiles" id="me-tiles"></div>
         <p class="me-week" id="me-week"></p>
       </article>
+      <article class="card" id="me-board-card">
+        <div class="card-head"><div><h2>All your roles at a glance</h2><p class="q">Most urgent first. Select a role to zoom in.</p></div></div>
+        <div class="board" id="me-board"></div>
+      </article>
+      <article class="card" id="me-detail-card" hidden></article>
       <article class="card half" id="me-todos-card">
-        <div class="card-head"><div><h2>Your to-dos</h2><p class="q">Candidates waiting on you or your interviewers.</p></div></div>
+        <div class="card-head"><div><h2 id="me-todos-title">Your to-dos</h2><p class="q" id="me-todos-q">Candidates waiting on you or your interviewers, across all your roles.</p></div></div>
         <div id="me-todos"></div>
       </article>
-      <article class="card half" id="me-roles-card">
-        <div class="card-head"><div><h2>Your roles</h2><p class="q">Time against target, and how many people sit at each step of the role’s own interview loop.</p></div></div>
-        <div class="merole-list" id="me-roles"></div>
+      <article class="card half" id="me-pipe-card">
+        <div class="card-head"><div><h2 id="me-pipe-title">Where your candidates are</h2><p class="q" id="me-pipe-q">Every candidate in process, by stage, colored by role.</p></div></div>
+        <div id="me-pipe"></div>
       </article>
       <div class="callout"><span>Want the team-wide view: drop-off, sources, fairness and time to fill?</span><button class="btn" type="button" id="me-full">See the full dashboard for these roles</button></div>
     </div>
@@ -589,7 +663,9 @@ const ROLES = [
   {id:"r5", role:"Product Designer",         team:"Product",          hm:"Hiring Manager E", open:"2025-11-17", target:null,          post:false,
     steps:[["Portfolio review",0,2],["Recruiter screen",1,1],["Design lead interview",2,1],["Portfolio presentation",3,1],["Offer",5,0]]},
   {id:"r6", role:"Support Specialist",       team:"Customer Success", hm:"Hiring Manager C", open:"2025-10-06", target:null,          post:true, evergreen:true,
-    steps:[["Pre-screen",0,8],["Recruiter screen",1,3],["Support lead interview",2,1],["Ticket exercise",3,0],["Offer",5,0]]}
+    steps:[["Pre-screen",0,8],["Recruiter screen",1,3],["Support lead interview",2,1],["Ticket exercise",3,0],["Offer",5,0]]},
+  {id:"r7", role:"Implementation Specialist", team:"Customer Success", hm:"Hiring Manager C", open:"2026-01-12", target:"2026-02-27",  post:true,
+    steps:[["Pre-screen",0,4],["Recruiter screen",1,3],["Hiring manager interview",2,2],["Onboarding plan exercise",3,2],["Values interview",3,1],["Offer",5,0]]}
 ];
 
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
@@ -1127,25 +1203,110 @@ const TODO_GROUPS = [
 ];
 const initials = s => s.replace("Hiring Manager ","HM ").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 const meMore = {};
+const ROLE_COLORS = ["#2C55C8","#0F8B8D","#8A4FD3","#C2410C","#4D7C0F","#B4237D","#0E7490"];
+const roleColor = r => ROLE_COLORS[ROLES.indexOf(r) % ROLE_COLORS.length];
+const URGENCY = {"Past target":0,"At risk":1,"On track":2,"Offer out":3,"Evergreen":4};
+state.meRole = "";
 function renderMy(){
   const sel = $("#me-sel");
   if(!sel.options.length){
     sel.append(el("option",{value:"",text:"Choose your name"}), ...[...new Set(ROLES.map(r=>r.hm))].sort().map(h=>el("option",{value:h,text:h})));
-    sel.addEventListener("change", e=>{ meSet(e.target.value); state.hm=e.target.value; state.team=""; state.role=""; ["team","role"].forEach(k=>$("#f-"+k).value=""); $("#f-hm").value=state.hm; resetCandFilters(); renderAll(); });
+    sel.addEventListener("change", e=>{ meSet(e.target.value); state.hm=e.target.value; state.meRole=""; state.team=""; state.role=""; ["team","role"].forEach(k=>$("#f-"+k).value=""); $("#f-hm").value=state.hm; resetCandFilters(); renderAll(); });
   }
   sel.value = state.hm;
   const who = state.hm;
+  const myRoles = [...focusedRoles()].sort((a,b)=>URGENCY[a.status]-URGENCY[b.status] || (a.daysLeftSort-b.daysLeftSort));
+  if(state.meRole && !myRoles.some(r=>r.id===state.meRole)) state.meRole = "";
+  const zoom = state.meRole ? roleById(state.meRole) : null;
+  const roles = zoom ? [zoom] : myRoles;
+  const ids = new Set(roles.map(r=>r.id));
+  const cands = CANDIDATES.filter(c=>ids.has(c.roleId));
+  const todoCount = (rs, k) => CANDIDATES.filter(c=>rs.some(r=>r.id===c.roleId) && TODO_KIND(c)===k).length;
+  const pick = id => { state.meRole = id; renderMy(); const t = id ? $("#me-detail-card") : $("#me-board-card"); if(t) t.scrollIntoView({block:"nearest"}); };
+
   $("#me-avatar").textContent = who ? initials(who) : "All";
   $("#me-title").textContent = who ? `${who}: your hiring` : "Hiring to-dos across all roles";
   $("#me-hint").hidden = !!who;
-  const roles = focusedRoles(), ids = new Set(roles.map(r=>r.id));
-  const cands = CANDIDATES.filter(c=>ids.has(c.roleId));
+
+  // Role switcher: all roles, or one
+  const sw = $("#me-switch"); sw.textContent = "";
+  sw.hidden = myRoles.length < 2;
+  if(myRoles.length >= 2){
+    const fb = rs => todoCount(rs,"feedback") + todoCount(rs,"decide");
+    const btn = (id, label, dot, n) => el("button",{type:"button",class:"rs-btn","aria-pressed":String(state.meRole===id),onclick:()=>pick(id)},
+      dot ? el("span",{class:"rs-dot",style:"background:"+dot,"aria-hidden":"true"}) : null, label, n ? el("span",{class:"rs-n",title:"Waiting on feedback or a decision",text:n}) : null);
+    sw.append(btn("", `All ${myRoles.length} roles`, null, fb(myRoles)));
+    myRoles.forEach(r=>sw.append(btn(r.id, r.role, roleColor(r), fb([r]))));
+  }
+
+  // Tiles and week line follow the zoom
   const tiles = $("#me-tiles"); tiles.textContent="";
   TODO_GROUPS.forEach(([k,label])=>{ const n=cands.filter(c=>TODO_KIND(c)===k).length; tiles.append(el("div",{class:"tile"+(n?"":" zero")+(k==="feedback"&&n?" hot":"")}, el("div",{class:"n",text:n}), el("div",{class:"l",text:label}))); });
   const since = daysBetween(LAST_UPDATE, AS_OF);
   const moved = cands.filter(c=>c.stage>0 && c.days<since).length;
-  $("#me-week").textContent = `${cands.length} in process, ${cands.filter(c=>c.stage>=FINAL_FROM && c.stage<=5).length} in final stages. ${moved} moved to a new step since the ${fmt(LAST_UPDATE)} update.`;
-  // To-dos
+  $("#me-week").textContent = `${zoom ? zoom.role+": " : (myRoles.length>1 ? `Across ${myRoles.length} roles: ` : "")}${cands.length} in process, ${cands.filter(c=>c.stage>=FINAL_FROM && c.stage<=5).length} in final stages. ${moved} moved to a new step since the ${fmt(LAST_UPDATE)} update.`;
+
+  // Board: every role in one view (shown when not zoomed and there is more than one role)
+  const boardCard = $("#me-board-card"), detail = $("#me-detail-card");
+  boardCard.hidden = !!zoom || myRoles.length < 2;
+  detail.hidden = !zoom && myRoles.length !== 1;
+  const board = $("#me-board"); board.textContent="";
+  if(!boardCard.hidden){
+    board.append(el("div",{class:"bhead","aria-hidden":"true"}, el("span",{text:"Role"}), el("span",{text:"Status"}), el("span",{text:"Time to target"}), el("span",{text:"Interview loop, step by step"}), el("span",{text:"Waiting on you"}), el("span",{})));
+    myRoles.forEach(r=>{
+      const cs = CANDIDATES.filter(c=>c.roleId===r.id);
+      const time = el("div",{class:"btime"});
+      if(r.evergreen) time.append(el("small",{text:`Always hiring · ${r.daysOpen} days open`}));
+      else { const total=r.daysOpen+r.daysLeft, max=Math.max(total*1.15, r.daysOpen*1.05);
+        time.append(el("div",{class:"meter"}, el("span",{class:"fill "+STATUS_CLASS[r.status],style:`width:${Math.min(100,100*r.daysOpen/max)}%`}), el("span",{class:"mark",style:`left:${100*total/max}%`})),
+          el("small",{text: r.daysLeft<0 ? `${-r.daysLeft} days past ${fmt(r.targetDate)}` : `${r.daysLeft} days left · ${fmt(r.targetDate)}`})); }
+      const counts = r.steps.map(([nm])=>cs.filter(c=>c.step===nm).length), mx = Math.max(1,...counts);
+      const spark = el("div",{class:"spark","aria-hidden":"true"}, ...r.steps.map(([nm],i)=>el("span",{class:counts[i]?"has":"zero",style:`height:${Math.max(12,100*counts[i]/mx)}%;${counts[i]?"background:"+roleColor(r):""}`,title:`${nm}: ${counts[i]}`})));
+      const far = cs.length ? cs.reduce((a,b)=>b.stage>a.stage?b:a) : null;
+      const loop = el("div",{class:"bloop"}, spark, el("small",{text:`${cs.length} in process · furthest: ${far?stepLabel(far):"none yet"}`}));
+      const todo = el("div",{class:"btodo"});
+      [["feedback","feedback owed"],["decide","to decide"],["schedule","to schedule"]].forEach(([k,l])=>{ const n=todoCount([r],k); if(n) todo.append(el("span",{class:"tchip "+k,text:`${n} ${l}`})); });
+      if(!todo.childNodes.length) todo.append(el("span",{class:"tchip clear",text:"Nothing waiting"}));
+      const label = `${r.role}: ${r.status}. ${cs.length} in process. ${[...todo.childNodes].map(n=>n.textContent).join(", ")}. Select to zoom in.`;
+      board.append(el("button",{type:"button",class:"brow","aria-label":label,onclick:()=>pick(r.id)},
+        el("div",{class:"bname"}, el("span",{class:"rs-dot",style:"background:"+roleColor(r),"aria-hidden":"true"}), el("div",{}, el("b",{text:r.role}), el("small",{text:`${r.team} · ${r.post?"Job post published":"Job post unpublished"}`}))),
+        el("div",{class:"bstat"}, el("span",{class:"badge "+STATUS_CLASS[r.status],text:r.status})),
+        time, loop, todo, el("span",{class:"bgo","aria-hidden":"true",text:"›"})));
+    });
+  }
+
+  // Zoomed-in role: the whole loop with who is where
+  detail.textContent="";
+  const one = zoom || (myRoles.length===1 ? myRoles[0] : null);
+  if(one){
+    const r = one, cs = CANDIDATES.filter(c=>c.roleId===r.id);
+    const head = el("div",{class:"detail-head"},
+      el("div",{}, el("h2",{}, el("span",{class:"rs-dot",style:"background:"+roleColor(r),"aria-hidden":"true"}), r.role, el("span",{class:"badge "+STATUS_CLASS[r.status],text:r.status})),
+        el("p",{class:"q",text:[r.team, targetText(r), r.post?"Job post published":"Job post unpublished"].join(" · ")})),
+      myRoles.length>1 ? el("button",{type:"button",class:"back",onclick:()=>pick(""),text:`‹ Back to all ${myRoles.length} roles`}) : null);
+    detail.append(head);
+    if(!r.evergreen){ const total=r.daysOpen+r.daysLeft, max=Math.max(total*1.15, r.daysOpen*1.05);
+      detail.append(el("div",{class:"meter",role:"img","aria-label":`Day ${r.daysOpen} of ${total}`}, el("span",{class:"fill "+STATUS_CLASS[r.status],style:`width:${Math.min(100,100*r.daysOpen/max)}%`}), el("span",{class:"mark",style:`left:${100*total/max}%`}))); }
+    const late = r.targetDate && r.projMid > r.targetDate;
+    detail.append(el("div",{class:"detail-facts"},
+      el("div",{}, el("b",{text: r.evergreen ? r.daysOpen : `Day ${r.daysOpen}`}), el("span",{text: r.evergreen ? "days open, always hiring" : (r.daysLeft<0 ? `${-r.daysLeft} days past target` : `of ${r.daysOpen+r.daysLeft} · ${r.daysLeft} left`)})),
+      el("div",{}, el("b",{text:cs.length}), el("span",{text:"in process"})),
+      el("div",{}, el("b",{text:cs.filter(c=>c.stage>=FINAL_FROM).length}), el("span",{text:"in final stages"})),
+      el("div",{}, el("b",{text:"~"+fmt(r.projMid)}), el("span",{text: r.evergreen ? "projected next hire" : (late ? "projected fill, after target" : "projected fill, by target")}))));
+    const ol = el("ol",{class:"loop","aria-label":`${r.role} interview loop`});
+    r.steps.forEach(([nm,std])=>{
+      const here = cs.filter(c=>c.step===nm).sort((a,b)=>b.days-a.days);
+      const hot = here.some(isWaiting);
+      ol.append(el("li",{class:(here.length?"has":"")+(hot?" hot":"")},
+        el("span",{class:"step-n",text: nm===STAGES[std] ? "" : STAGES[std]}), el("span",{class:"nm",text:nm}), el("span",{class:"count",text:here.length}),
+        here.length ? el("span",{class:"who"}, ...here.slice(0,8).map(c=>el("span",{class:isWaiting(c)?"w":"",title:`${c.days} days in step${c.feedback?" · "+c.feedback:""}`,text:`${c.id} · ${c.days}d`})), here.length>8 ? el("span",{text:`+${here.length-8}`}) : null) : null));
+    });
+    detail.append(el("h3",{style:"font-size:14px;margin:4px 0 10px",text:"Interview loop: who is at each step, and for how long"}), ol);
+  }
+
+  // To-dos (role tag shown when several roles are in view)
+  $("#me-todos-title").textContent = zoom ? `To-dos for ${zoom.role}` : "Your to-dos";
+  $("#me-todos-q").textContent = zoom ? "Candidates on this role waiting on you or your interviewers." : (myRoles.length>1 ? `Candidates waiting on you or your interviewers, across all ${myRoles.length} roles.` : "Candidates waiting on you or your interviewers.");
   const box = $("#me-todos"); box.textContent="";
   let any = false;
   TODO_GROUPS.forEach(([k,title,why])=>{
@@ -1156,7 +1317,8 @@ function renderMy(){
       const r = roleById(c.roleId);
       const cls = k==="booked" ? "" : c.days>=7 ? " bad" : c.days>=3 ? " warn" : "";
       ul.append(el("li",{class:"todo-item"}, el("span",{class:"todo-av","aria-hidden":"true",text:c.id.slice(2)}),
-        el("span",{}, el("span",{class:"todo-name",text:c.id}), el("span",{class:"todo-meta",text:`${r.role} · ${stepLabel(c)}`})),
+        el("span",{}, el("span",{class:"todo-name",text:c.id}),
+          el("span",{class:"todo-meta"}, roles.length>1 ? el("span",{class:"todo-role"}, el("span",{class:"rs-dot",style:"background:"+roleColor(r),"aria-hidden":"true"}), r.role) : null, roles.length>1 ? " · " : null, stepLabel(c))),
         el("span",{class:"todo-days"+cls,text:c.days+(c.days===1?" day":" days"), title:"Days in this step"})));
     });
     const g = el("div",{class:"todo-group"}, el("h3",{}, el("span",{text:title}), el("span",{class:"count",text:list.length})), el("p",{class:"todo-why",text:why}), ul);
@@ -1164,29 +1326,30 @@ function renderMy(){
     box.append(g);
   });
   if(!any) box.append(el("p",{class:"empty",text:"Nothing is waiting on the hiring team right now."}));
-  // Roles with their own steps
-  const rb = $("#me-roles"); rb.textContent="";
-  const order = {"Past target":0,"At risk":1,"On track":2,"Offer out":3,"Evergreen":4};
-  [...roles].sort((a,b)=>order[a.status]-order[b.status]).forEach(r=>{
-    const cs = CANDIDATES.filter(c=>c.roleId===r.id);
-    const card = el("article",{class:"merole "+STATUS_CLASS[r.status]});
-    card.append(el("div",{class:"merole-head"}, el("b",{text:r.role}), el("span",{class:"badge "+STATUS_CLASS[r.status],text:r.status})));
-    card.append(el("p",{class:"q",text:[targetText(r), who?"":r.hm, r.post?"Job post published":"Job post unpublished"].filter(Boolean).join(" · ")}));
-    if(!r.evergreen){
-      const total = r.daysOpen + r.daysLeft, max = Math.max(total*1.15, r.daysOpen*1.05);
-      card.append(el("div",{class:"meter",role:"img","aria-label":`Day ${r.daysOpen} of ${total}`}, el("span",{class:"fill "+STATUS_CLASS[r.status],style:`width:${Math.min(100,100*r.daysOpen/max)}%`}), el("span",{class:"mark",style:`left:${100*total/max}%`})));
-      card.append(el("div",{class:"q",text: r.daysLeft<0 ? `Day ${r.daysOpen} · ${-r.daysLeft} days past target` : `Day ${r.daysOpen} of ${total} · ${r.daysLeft} left`}));
-    } else card.append(el("div",{class:"q",style:"margin-top:8px",text:`${r.daysOpen} days open · always hiring, so no target to miss`}));
-    card.append(el("div",{class:"merole-stats"}, el("span",{},el("b",{text:cs.length}),"in process"), el("span",{},el("b",{text:cs.filter(c=>c.stage>=FINAL_FROM).length}),"final stages")));
-    const ol = el("ol",{class:"flow","aria-label":`${r.role} interview steps, in order`});
-    r.steps.forEach(([name,std])=>{ const n = cs.filter(c=>c.step===name).length;
-      ol.append(el("li",{class:n?"has":""}, el("span",{class:"n",text:n}), el("span",{class:"nm",text:name}), name!==STAGES[std] ? el("span",{class:"kind",text:STAGES[std]}) : null)); });
-    card.append(el("div",{class:"flow-scroll"},ol));
-    rb.append(card);
-  });
-  if(!roles.length) rb.append(el("p",{class:"empty",text:"No open roles in this view."}));
+
+  // Pipeline by standard stage, stacked by role (whole picture); for one role, its candidates by days in step
+  const pipe = $("#me-pipe"); pipe.textContent="";
+  $("#me-pipe-title").textContent = zoom ? "How long candidates have waited" : "Where your candidates are";
+  $("#me-pipe-q").textContent = zoom ? "Candidates on this role by days in their current step. Red is waiting on feedback over 2 days." : (roles.length>1 ? "Every candidate in process, by stage, colored by role. Select a role above to zoom in." : "Every candidate in process, by stage.");
+  if(zoom){
+    const buckets = [["0–2 days",0,2],["3–6 days",3,6],["7–13 days",7,13],["14+ days",14,1e9]];
+    const mx = Math.max(1,...buckets.map(([,a,b])=>cands.filter(c=>c.days>=a&&c.days<=b).length));
+    buckets.forEach(([l,a,b])=>{ const inB = cands.filter(c=>c.days>=a&&c.days<=b), w = inB.filter(isWaiting).length;
+      pipe.append(el("div",{class:"pipe-row"}, el("span",{text:l}), el("div",{class:"stack",role:"img","aria-label":`${l}: ${inB.length} candidates, ${w} waiting on feedback`},
+        inB.length-w ? el("span",{style:`width:${100*(inB.length-w)/mx}%;background:${roleColor(zoom)}`}) : null, w ? el("span",{style:`width:${100*w/mx}%;background:var(--red)`}) : null), el("span",{class:"v",text:inB.length}))); });
+  } else {
+    const mx = Math.max(1,...STAGES.slice(0,6).map((_,i)=>cands.filter(c=>c.stage===i).length));
+    STAGES.slice(0,6).forEach((st,i)=>{
+      const at = cands.filter(c=>c.stage===i);
+      const segs = roles.map(r=>[r, at.filter(c=>c.roleId===r.id).length]).filter(([,n])=>n);
+      pipe.append(el("div",{class:"pipe-row"}, el("span",{text:st}),
+        el("div",{class:"stack",role:"img","aria-label":`${st}: ${at.length}. `+segs.map(([r,n])=>`${r.role} ${n}`).join(", ")}, ...segs.map(([r,n])=>el("span",{style:`width:${100*n/mx}%;background:${roleColor(r)}`,title:`${r.role}: ${n}`}))),
+        el("span",{class:"v",text:at.length})));
+    });
+    if(roles.length>1) pipe.append(el("div",{class:"legend"}, ...roles.map(r=>el("span",{},el("i",{style:"background:"+roleColor(r)}),r.role))));
+  }
 }
-$("#me-full").addEventListener("click", ()=>setTab("overview"));
+$("#me-full").addEventListener("click", ()=>{ if(state.meRole){ state.role=state.meRole; $("#f-role").value=state.role; } setTab("overview"); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-tab-go]"); if(b) setTab(b.dataset.tabGo); });
 
 /* ---------- Tabs, focus, groups ---------- */

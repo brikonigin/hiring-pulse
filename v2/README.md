@@ -25,6 +25,7 @@ If one person runs every role and the roles share a single interview process, 1.
 |---|---|---|
 | Where it opens | Team-wide overview | **My hiring** for a remembered hiring manager, overview for everyone else |
 | Hiring manager to-dos | Filter the team view to yourself | Four lists: waiting on feedback, ready for a decision, to schedule, booked. Days turn amber at 3 and red at 7 |
+| Hiring managers with several roles | One long page per role | **All your roles at a glance**: one row per role, most urgent first, with time to target, a mini chart of the interview steps and what's waiting on you. Select a role, or its button at the top, to zoom in on its full interview steps and see who is at each one and for how long |
 | Interview stages | Every role forced into 7 standard stages | Each role keeps its own steps and names. A stage map rolls them up to the 7 standard stages, so cross-role reports still add up |
 | How a step is placed | By round number | By what the step is. A take-home and a system design both count as an exercise round, whatever round they are |
 | Always-open roles | Shown as past target | **Evergreen**: no target date, never shown as late |
